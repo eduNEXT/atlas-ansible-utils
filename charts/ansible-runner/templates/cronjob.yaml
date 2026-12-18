@@ -9,11 +9,14 @@ metadata:
   labels:
     {{- include "ansible-runner.labels" $ | nindent 4 }}
 spec:
-  schedule: {{ .schedule | default "@yearly" | quote  }}
+  schedule: {{ .schedule | default $.Values.schedule | default "@yearly" | quote }}
+  {{- with (.concurrencyPolicy | default $.Values.concurrencyPolicy) }}
+  concurrencyPolicy: {{ . }}
+  {{- end }}
   successfulJobsHistoryLimit: {{ .successfulJobsHistoryLimit | default 1 }}
   failedJobsHistoryLimit: {{ .failedJobsHistoryLimit | default 1 }}
   startingDeadlineSeconds: {{ .startingDeadlineSeconds | default 900 }}
-  suspend: true
+  suspend: {{ ternary .suspend $.Values.suspend (hasKey . "suspend") }}
   jobTemplate:
     spec:
       backoffLimit: 1
