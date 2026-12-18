@@ -13,6 +13,35 @@ See the fragment files in the [changelog.d/ directory](./changelog.d).
 
 <!-- scriv-insert-here -->
 
+<a id='changelog-22.2.0'></a>
+## 22.2.0 — 2026-12-18
+
+### Added
+
+- The default (admin) user can use a custom username by setting
+  `CLICKHOUSE_DEFAULT_USER_NAME`.
+- The TTL for `text_log`, `error_log` and `query_log` can be configured with
+  `CLICKHOUSE_LOG_RETENTION_DAYS`. All the other system log tables have been
+  disabled.
+- A new `CLICKHOUSE_SERVER_CONFIG_OVERRIDE` can be used to insert arbitraty xml
+  content in configuration fragment with low priority to allow custom overrides.
+
+- The `ansible-runner` Helm chart now supports configuring `suspend`, `schedule`,
+  and `concurrencyPolicy` on CronJobs, both globally and per job.
+
+### Changed
+
+- The user configuration is no longer overwritten and instead is defined as
+  configuration fragment in `users.d/`.
+- The user creation for `CLICKHOUSE_USERS` is handled by the `community.clickhouse.*` modules.
+- The default logging level is set to warning for both `text_log` system table
+  and the clickhouse base logger.
+
+### Fixed
+
+- The mount_ebs role now properly follows symlinks for device paths so it's
+  possible to use deterministic aliases for devices such as `/dev/disk/by-id/`.
+
 <a id='changelog-22.1.0'></a>
 ## 22.1.0 — 2026-10-23
 
