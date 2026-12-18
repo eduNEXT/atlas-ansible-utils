@@ -63,8 +63,16 @@ podLabels: {}
 podSecurityContext:
   fsGroup: 1000
 
+# CronJob defaults (can be overridden per entry in jobs)
+schedule: "@yearly"
+suspend: true
+concurrencyPolicy: ""
+
 jobs:
   - playbook: test_os_info
+    # schedule: "0 3 * * *"
+    # suspend: false
+    # concurrencyPolicy: Forbid
     # extraEnvs:
     #   - name: ATLAS_ANSIBLE_PLAYBOOK_EXTRA_PARAMS
     #     value: -vvv
